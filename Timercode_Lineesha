@@ -1,0 +1,50 @@
+import java.util.Scanner;
+
+public class timercode{ //main class
+
+   public static void main(String[]args) throws InterruptedException{ //main method
+    
+   Scanner sc= new Scanner(System.in);
+   
+   int sec, min, hour; //variable declaration
+   
+    System.out.print("Enter hours : "); //input
+    hour=sc.nextInt();
+    
+    System.out.print("Enter minutes : ");
+    min=sc.nextInt();
+    
+    System.out.print("Enter seconds : "); 
+    sec=sc.nextInt();
+      
+       if (hour < 0 || min < 0 || min > 59 || sec < 0 || sec > 59) {
+       
+          System.out.println("\nERROR : Invalid input!");
+       }//end if
+       else
+       {
+         System.out.println("\n---Timer has started---");
+         while (hour > 0 || min > 0 || sec > 0) {
+           
+                System.out.print("\r" + String.format("%02d:%02d:%02d", hour, min, sec));
+                Thread.sleep(1000); //One second delay
+
+                sec--;
+
+               if (sec < 0) {
+                 sec = 59;
+                 min--;
+               }
+
+               if (min < 0) {
+                 min = 59;
+                 hour--;
+               }
+               
+         }//end while
+         System.out.println("\n00:00:00");
+         System.out.println("\n---Timer has ended---");    
+       }//end else
+       
+   }//end main method
+}//end class
